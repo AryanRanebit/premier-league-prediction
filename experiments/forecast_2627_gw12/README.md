@@ -19,7 +19,8 @@ next-9 checkpoint are unchanged; this is a data refresh on the same protocols.
   attributable to data only.
 - Input: football-data.co.uk through 23 Nov + 10 appended rows (27-29 Nov), all
   stats verified against the sources in PROVENANCE.md. Snapshot hash-pinned in
-  INPUT_HASHES.txt; rebuild with `append_gw12_rows.py`.
+  INPUT_HASHES.txt; rebuild with `append_gw12_rows.py`. Full reproduce steps in
+  PROVENANCE.md - verified bit-exact from a clean clone (sha256 match).
 
 ## DC forecast after 12 games (exp_pos | exp_pts | top4 | title; frozen 8 Nov in brackets)
 

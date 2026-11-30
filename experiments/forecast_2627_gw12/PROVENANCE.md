@@ -28,6 +28,10 @@ Note: football-data.co.uk feed still ended 23 Nov when last checked (00:41 IST 3
 ## Reproduce
 Repo: https://github.com/AryanRanebit/premier-league-prediction (main incl. PR #3)
 python3 scripts/fetch_data.py && python3 experiments/forecast_2627_gw12/append_gw12_rows.py
-EPL_DATA=<repo>/data_live EPL_OUT=<out> python3 experiments/forecast_2627_gw12/dc_forecast_gw12.py
-EPL_DATA=<repo>/data_live EPL_OUT=<out> python3 experiments/forecast_2627_gw12/nn_forecast_es.py rich|goals
-EPL_CUTOFF=2026-11-08 ... nn_forecast_es_cutoff.py rich|goals  (frozen-cutoff rerun)
+cd <repo root>
+EPL_DATA=$PWD/data_live EPL_OUT=$PWD/out PYTHONPATH=src python3 experiments/forecast_2627_gw12/dc_forecast_gw12.py
+EPL_DATA=$PWD/data_live EPL_OUT=$PWD/out PYTHONPATH=src python3 experiments/forecast_2627_gw12/nn_forecast_es.py rich|goals
+EPL_CUTOFF=2026-11-08 EPL_DATA=$PWD/data_live EPL_OUT=$PWD/out PYTHONPATH=src python3 experiments/forecast_2627_gw12/nn_forecast_es_cutoff.py rich|goals  (frozen-cutoff rerun)
+(PYTHONPATH=src is required: the scripts import epl_model/epl_nn from src/.
+Verified 2026-11-30: clean clone + these steps reproduces every committed JSON
+bit-exact - sha256 matches INPUT_HASHES.txt.)
